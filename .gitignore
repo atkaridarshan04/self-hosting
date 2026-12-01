@@ -1,0 +1,18 @@
+# macOS
+.DS_Store
+
+# immich: data and secrets
+immich/.env
+immich/library/
+immich/postgres/
+immich/backup/backup.env
+immich/backup/restic-password
+immich/backup/logs/
+immich/backup/.lock/
+
+# terraform: state, plans and real values
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+terraform.tfvars
