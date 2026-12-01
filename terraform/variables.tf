@@ -11,7 +11,7 @@ variable "aws_region" {
 }
 
 variable "backups_bucket_name" {
-  description = "Name of the existing all-backups bucket (contains the account ID, so it lives in terraform.tfvars)."
+  description = "Name of the shared backups bucket (contains the account ID, so it lives in terraform.tfvars)."
   type        = string
 }
 
