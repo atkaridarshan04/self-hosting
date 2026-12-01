@@ -111,8 +111,9 @@ uninstall() {
 
 status() {
   case "$(uname -s)" in
-    Darwin) launchctl print "gui/$(id -u)/$LABEL" | grep -E 'state|last exit code|runs' || echo "not scheduled" ;;
-    Linux) systemctl --user list-timers "$NAME.timer" --all --no-pager || echo "not scheduled" ;;
+    Darwin) launchctl print "gui/$(id -u)/$LABEL" 2>/dev/null | grep -E 'state|last exit code|runs' || echo "not scheduled" ;;
+    Linux) systemctl --user list-timers "$NAME.timer" --all --no-pager 2>/dev/null | grep -q "$NAME.timer" \
+      && systemctl --user list-timers "$NAME.timer" --all --no-pager || echo "not scheduled" ;;
   esac
 }
 
